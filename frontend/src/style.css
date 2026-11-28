@@ -1,0 +1,966 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN GENERAL, VARIABLES Y ACCESIBILIDAD
+   ========================================================================== */
+:root {
+    --color-primario: #1e5e22;
+    --color-primario-oscuro: #0d3b10;
+    --color-primario-hover: #143e16;
+    --color-secundario: #c63f00;
+    --color-secundario-hover: #9e3200;
+    --color-acento: #ff9800;
+    --color-fondo: #f4f7f5;
+    --color-tarjeta: #ffffff;
+    --color-texto: #1a202c;
+    --color-texto-suave: #4a5568;
+    --color-borde: #e2e8f0;
+    --fuente-principal: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+    --sombra-suave: 0 6px 20px rgba(13, 59, 16, 0.06);
+    --sombra-fuerte: 0 18px 35px rgba(13, 59, 16, 0.14);
+    --radio-borde: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+    padding-top: 64px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 10px;
+    background: #000000;
+    color: #ffffff;
+    padding: 8px 16px;
+    z-index: 1000;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+.section-tag {
+    display: block;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: var(--color-secundario);
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   2. BARRA DE NAVEGACIÓN (NAVBAR)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(13, 59, 16, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.nav-logo {
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.nav-links a:hover {
+    color: var(--color-acento);
+}
+
+.nav-links a.nav-cta {
+    background: var(--color-secundario);
+    padding: 7px 15px;
+    border-radius: 999px;
+    color: #ffffff;
+}
+
+.nav-links a.nav-cta:hover {
+    background: var(--color-secundario-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. ENCABEZADO Y HERO SECTION
+   ========================================================================== */
+.header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #092b0b 0%, #1e5e22 55%, #2a7a2e 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 72px 20px 56px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    box-shadow: var(--sombra-fuerte);
+}
+
+.hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255, 152, 0, 0.28) 0%, transparent 70%);
+    top: -120px;
+    right: -80px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s ease-out;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    backdrop-filter: blur(4px);
+}
+
+.logo {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+.slogan {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 700;
+    color: #ffe082;
+    margin-bottom: 18px;
+}
+
+.descripcion {
+    max-width: 780px;
+    margin: 0 auto 28px;
+    font-size: 1.05rem;
+    color: #f1f8f2;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 44px;
+}
+
+.btn-hero-primary {
+    background: linear-gradient(135deg, var(--color-secundario) 0%, #e65100 100%);
+    color: #ffffff;
+    padding: 13px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(198, 63, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(198, 63, 0, 0.45);
+}
+
+.btn-hero-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 13px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.mision-vision {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.mv-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 26px;
+    border-radius: var(--radio-borde);
+    text-align: left;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.mv-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.mv-icon {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.mv-card h2 {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    border-bottom: 3px solid var(--color-acento);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.mv-card p {
+    font-size: 0.96rem;
+    color: #edf7ee;
+}
+
+/* ==========================================================================
+   4. SECCIÓN "ARMA TU BOWL / PASTA"
+   ========================================================================== */
+.armar-bowl-section {
+    padding: 72px 0;
+}
+
+.armar-bowl-section h2,
+.contacto h2 {
+    text-align: center;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--color-primario);
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.subtitulo-seccion {
+    text-align: center;
+    color: var(--color-texto-suave);
+    margin-bottom: 44px;
+    font-size: 1.05rem;
+}
+
+.pedido-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .pedido-layout {
+        grid-template-columns: 1.85fr 1fr;
+    }
+
+    .carrito-panel {
+        position: sticky;
+        top: 84px;
+    }
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    position: relative;
+    background: var(--color-tarjeta);
+    padding: 28px 22px 22px;
+    border-radius: var(--radio-borde);
+    text-align: center;
+    border: 1px solid var(--color-borde);
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-fuerte);
+    border-color: var(--color-primario);
+}
+
+.product-price-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #e8f5e9;
+    color: var(--color-primario);
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.product-icon {
+    font-size: 3.2rem;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-icon {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+.product-card h3 {
+    font-size: 1.25rem;
+    color: var(--color-texto);
+    margin-bottom: 8px;
+}
+
+.product-desc {
+    font-size: 0.88rem;
+    color: var(--color-texto-suave);
+    margin-bottom: 18px;
+}
+
+.btn-personalizar {
+    background: linear-gradient(135deg, var(--color-secundario) 0%, #e65100 100%);
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.2s ease;
+    width: 100%;
+}
+
+.btn-personalizar:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   5. CARRITO PANEL Y CHECKOUT
+   ========================================================================== */
+.carrito-panel {
+    background: var(--color-tarjeta);
+    padding: 26px;
+    border-radius: var(--radio-borde);
+    border: 1px solid var(--color-borde);
+    box-shadow: var(--sombra-fuerte);
+    display: flex;
+    flex-direction: column;
+}
+
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--color-fondo);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.carrito-header h3 {
+    color: var(--color-texto);
+    font-size: 1.3rem;
+}
+
+.carrito-sub {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+.carrito-items {
+    max-height: 270px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.carrito-vacio {
+    color: var(--color-texto-suave);
+    font-style: italic;
+    text-align: center;
+    padding: 24px 10px;
+    background: var(--color-fondo);
+    border-radius: 10px;
+}
+
+.carrito-item-card {
+    background: #f9fbf9;
+    border: 1px solid var(--color-borde);
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    animation: fadeUp 0.25s ease;
+}
+
+.carrito-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.86rem;
+}
+
+.carrito-item-info strong {
+    color: var(--color-primario);
+    font-size: 0.98rem;
+}
+
+.carrito-item-info small {
+    color: var(--color-texto-suave);
+}
+
+.item-precio {
+    font-weight: 800;
+    color: var(--color-secundario);
+    margin-top: 4px;
+}
+
+.btn-eliminar-item {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.btn-eliminar-item:hover {
+    background: #fecaca;
+}
+
+.carrito-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--color-texto);
+    margin-bottom: 20px;
+    border-top: 2px solid var(--color-fondo);
+    padding-top: 14px;
+}
+
+#total-precio {
+    color: var(--color-primario);
+}
+
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.checkout-form input {
+    padding: 11px 14px;
+    border: 1.5px solid var(--color-borde);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkout-form input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(30, 94, 34, 0.12);
+}
+
+.checkout-form input[readonly] {
+    background-color: #f1f5f9;
+    color: var(--color-texto-suave);
+    font-weight: 600;
+}
+
+.btn-confirmar {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+    transition: transform 0.15s ease, filter 0.2s ease;
+    margin-top: 6px;
+}
+
+.btn-confirmar:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   6. MODAL DE CONFIGURACIÓN INTERACTIVO
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 12, 0.68);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal-content {
+    background: var(--color-tarjeta);
+    width: 100%;
+    max-width: 640px;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: var(--sombra-fuerte);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeUp 0.25s ease;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 12px;
+}
+
+.modal-top h2 {
+    color: var(--color-primario);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.modal-close-x {
+    background: #f1f5f9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--color-texto);
+    transition: background-color 0.2s ease;
+}
+
+.modal-close-x:hover {
+    background: #e2e8f0;
+}
+
+.modal-section {
+    margin-bottom: 22px;
+}
+
+.modal-section h4 {
+    font-size: 0.98rem;
+    color: var(--color-texto);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.section-title-row h4 {
+    margin-bottom: 0;
+}
+
+.hint-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-secundario);
+    background: #fff3e0;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.counter-badge {
+    background: #e2e8f0;
+    color: var(--color-texto);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.counter-badge.limit-reached {
+    background: #ffedd5;
+    color: var(--color-secundario);
+}
+
+.opciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+}
+
+.toppings-grid {
+    max-height: 175px;
+    overflow-y: auto;
+    border: 1px solid var(--color-borde);
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8faf9;
+}
+
+.opcion-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-borde);
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.18s ease;
+}
+
+.opcion-pill:hover {
+    border-color: var(--color-primario);
+}
+
+.opcion-pill input {
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+.opcion-pill.selected {
+    background: #e8f5e9;
+    border-color: var(--color-primario);
+    color: var(--color-primario-oscuro);
+    font-weight: 700;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.btn-agregar-carrito {
+    flex: 1.4;
+    background: linear-gradient(135deg, var(--color-secundario) 0%, #e65100 100%);
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.btn-agregar-carrito:hover {
+    transform: translateY(-1px);
+}
+
+.btn-cancelar {
+    flex: 1;
+    background-color: #64748b;
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cancelar:hover {
+    background-color: #475569;
+}
+
+/* ==========================================================================
+   7. SECCIÓN DE CONTACTO Y FORMULARIO
+   ========================================================================== */
+.contacto {
+    background-color: var(--color-tarjeta);
+    padding: 64px 0;
+    border-radius: 24px;
+    border: 1px solid var(--color-borde);
+    margin: 16px auto 64px;
+    box-shadow: var(--sombra-suave);
+}
+
+.contacto > .container > p {
+    text-align: center;
+    color: var(--color-texto-suave);
+    margin-bottom: 34px;
+}
+
+.formulario-contacto {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: var(--color-texto);
+    font-size: 0.95rem;
+}
+
+.requerido {
+    color: var(--color-secundario);
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--color-borde);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-texto);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(30, 94, 34, 0.12);
+}
+
+.form-group input:user-invalid,
+.form-group textarea:user-invalid {
+    border-color: #d32f2f;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-hover) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.2s ease;
+    margin-top: 6px;
+}
+
+.btn-submit:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   8. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.footer {
+    background: linear-gradient(180deg, #111827 0%, #090d16 100%);
+    color: #ffffff;
+    padding: 44px 0 24px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-brand strong {
+    font-size: 1.3rem;
+}
+
+.footer-brand span {
+    font-size: 0.9rem;
+    color: #9ca3af;
+}
+
+.social-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.social-links a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover {
+    background: rgba(255, 152, 0, 0.2);
+    color: var(--color-acento);
+}
+
+.copyright {
+    font-size: 0.88rem;
+    color: #9ca3af;
+    border-top: 1px solid #1f2937;
+    padding-top: 20px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES Y PREFERENCIAS DE MOVIMIENTO
+   ========================================================================== */
+@media (min-width: 768px) {
+    .mision-vision {
+        flex-direction: row;
+    }
+
+    .mv-card {
+        flex: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .nav-links a.nav-cta {
+        padding: 5px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
