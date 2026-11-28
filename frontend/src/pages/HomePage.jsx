@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 
-const res = await fetch(`${API_BASE_URL}/conversion?monto=${totalMxn}&moneda=USD`);
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 const MAX_TOPPINGS = 4;
 
 const BASES = [
@@ -107,7 +107,7 @@ export default function HomePage() {
         return;
       }
       try {
-        const res = await fetch(`${API_BASE_URL}/conversion?monto=${totalMxn}&moneda=USD`);
+        const res = await fetch(`${API_URL}/conversion?monto=${totalMxn}&moneda=USD`);
         if (!res.ok) throw new Error('Error conversión');
         const data = await res.json();
         if (!cancelado && typeof data.montoConvertido === 'number') {
@@ -203,7 +203,7 @@ export default function HomePage() {
     };
 
     try {
-      const res = await fetch(`${API_BASE_URL}/pedidos`, {
+      const res = await fetch(`${API_URL}/pedidos`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(ordenPayload),
