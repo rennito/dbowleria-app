@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const res = await fetch(`${API_BASE_URL}/conversion?monto=${totalMxn}&moneda=USD`);
 const MAX_TOPPINGS = 4;
 
 const BASES = [
